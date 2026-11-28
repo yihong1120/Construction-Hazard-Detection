@@ -38,6 +38,58 @@ From a live camera feed, the system flags missing protective equipment, workers 
 
 The rules also check for missing hard hats, workers near vehicles, and machinery or vehicles near utility poles. On-screen labels and notifications support Traditional Chinese, Simplified Chinese, English, French, Thai, Vietnamese, Indonesian and Japanese.
 
+## main.py Processing Workflow
+
+![From video sources to live viewing and notifications](./assets/images/hazard-detection.png)
+
+`main.py` loads PostgreSQL or JSON configuration, supervises camera processes
+and shared YOLO workers, and starts the outbox dispatcher. The workflow below
+shows how those processes turn live video into detections, safety warnings,
+recorded evidence, and notifications, from left to right.
+
+```mermaid
+flowchart LR
+    MAIN["main.py<br/>Configuration and process management"]
+    CAPTURE["Video capture<br/>RTSP / HTTP / local video"]
+    MAIN -. Start and supervise .-> CAPTURE
+
+    subgraph DETECTION["Detection and hazard analysis"]
+        YOLO["YOLO workers<br/>GPU object detection"]
+        RULES["Hazard analysis<br/>PPE, proximity and restricted areas"]
+        YOLO -->|Detection results| RULES
+    end
+    CAPTURE -->|Latest frames| YOLO
+
+    subgraph LIVE["Live video and warnings"]
+        MEDIA["Video publishing / MediaMTX<br/>Clean and annotated video"]
+        REDIS[("Redis<br/>Warning metadata")]
+        VIEW["Web / Flutter App<br/>Live video and warnings"]
+        MEDIA -->|HLS / WebRTC| VIEW
+        REDIS -->|Streaming Web API<br/>SSE / WebSocket| VIEW
+    end
+    CAPTURE -->|Clean video| MEDIA
+    RULES -->|Annotated video| MEDIA
+    RULES -->|Warning state| REDIS
+
+    subgraph EVIDENCE["Evidence storage and notifications"]
+        OUTBOX[("SQLite outbox<br/>Queued evidence and delivery retries")]
+        STORE["Violation Records API<br/>PostgreSQL records + image files"]
+        NOTIFY["FCM notifications<br/>Push to site members' devices"]
+        OUTBOX -->|Outbox dispatcher| STORE
+        STORE -->|Upload succeeds| NOTIFY
+    end
+    RULES -->|Eligible violation event| OUTBOX
+
+    classDef control fill:#eef2ff,stroke:#6366f1,color:#182b45
+    classDef video fill:#eaf1ff,stroke:#2563eb,color:#182b45
+    classDef detection fill:#e4f4f3,stroke:#087f8c,color:#182b45
+    classDef storage fill:#fff2df,stroke:#b45309,color:#182b45
+    class MAIN control
+    class CAPTURE,MEDIA,VIEW video
+    class YOLO,RULES,REDIS detection
+    class OUTBOX,STORE,NOTIFY storage
+```
+
 ## Quick Start
 
 | Task | Guide |
@@ -45,7 +97,7 @@ The rules also check for missing hard hats, workers near vehicles, and machinery
 | Connect live cameras using Python | [Prepare Python, download weights and start the camera services](docs/en/deployment.md#quick-start) |
 | Run cameras with the standalone Rust pipeline | [Capture and TensorRT inference](native/pipeline/README.md) · [Rust API and pipeline release preview](deploy/rust-runtime/README.md) |
 | Watch a stream or review an incident | [Live viewing](docs/en/deployment.md#live-viewing) · [Violation records](examples/violation_records/README.md) · [Flutter frontend](frontend/README.md) |
-| Understand how a frame becomes an alert | [Python processing diagram](docs/en/deployment.md#mainpy-processing-workflow) · [Evidence delivery and retries](docs/en/deployment.md#durable-evidence-delivery) |
+| Understand how a frame becomes an alert | [Python processing diagram](#mainpy-processing-workflow) · [Evidence delivery and retries](docs/en/deployment.md#durable-evidence-delivery) |
 
 <a name="1-prepare-python"></a>
 

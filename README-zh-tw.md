@@ -38,6 +38,57 @@
 
 除了圖中的三種情境，系統也會偵測未戴安全帽、人員過於靠近車輛，以及機具或車輛過於靠近電線桿。畫面標籤與通知支援繁體中文、簡體中文、英文、法文、泰文、越南文、印尼文和日文。
 
+## main.py 影像處理工作流程
+
+![影像來源、直播觀看與通知流程](./assets/images/hazard-detection.png)
+
+`main.py` 讀取 PostgreSQL 或 JSON 設定，管理攝影機程序與共用 YOLO 工作者，
+並啟動 outbox 派送器。下圖由左至右呈現這些程序如何將影像串流轉換成
+物件辨識結果、安全警示、違規證據與推播通知。
+
+```mermaid
+flowchart LR
+    MAIN["main.py<br/>載入設定與管理程序"]
+    CAPTURE["影像擷取<br/>RTSP／HTTP／本機影片"]
+    MAIN -. 啟動與管理 .-> CAPTURE
+
+    subgraph DETECTION["物件辨識與危害判斷"]
+        YOLO["YOLO 工作者<br/>GPU 物件辨識"]
+        RULES["危害判斷<br/>防護裝備、距離與管制區規則"]
+        YOLO -->|偵測結果| RULES
+    end
+    CAPTURE -->|最新影格| YOLO
+
+    subgraph LIVE["直播與即時警示"]
+        MEDIA["影像發布／MediaMTX<br/>原始與標註影像"]
+        REDIS[("Redis<br/>警示中繼資料")]
+        VIEW["Web／Flutter App<br/>觀看直播與警示"]
+        MEDIA -->|HLS／WebRTC| VIEW
+        REDIS -->|Streaming Web API<br/>SSE／WebSocket| VIEW
+    end
+    CAPTURE -->|原始影像| MEDIA
+    RULES -->|標註影像| MEDIA
+    RULES -->|警示狀態| REDIS
+
+    subgraph EVIDENCE["違規儲存與通知"]
+        OUTBOX[("SQLite outbox<br/>證據排隊與投遞重試")]
+        STORE["違規紀錄 API<br/>PostgreSQL 紀錄＋圖片檔案"]
+        NOTIFY["FCM 通知<br/>推播至工地成員裝置"]
+        OUTBOX -->|Outbox 派送器| STORE
+        STORE -->|上傳成功後| NOTIFY
+    end
+    RULES -->|符合條件的違規事件| OUTBOX
+
+    classDef control fill:#eef2ff,stroke:#6366f1,color:#182b45
+    classDef video fill:#eaf1ff,stroke:#2563eb,color:#182b45
+    classDef detection fill:#e4f4f3,stroke:#087f8c,color:#182b45
+    classDef storage fill:#fff2df,stroke:#b45309,color:#182b45
+    class MAIN control
+    class CAPTURE,MEDIA,VIEW video
+    class YOLO,RULES,REDIS detection
+    class OUTBOX,STORE,NOTIFY storage
+```
+
 ## 快速開始
 
 | 我想做什麼 | 從哪裡開始 |
@@ -45,7 +96,7 @@
 | 用 Python 串接現場攝影機 | [準備 Python、下載權重並啟動攝影機服務](docs/zh/deployment.md#快速開始) |
 | 用獨立的 Rust 程式處理攝影機影像 | [影像擷取與 TensorRT 推論](native/pipeline/README-zh-tw.md) · [Rust API 與攝影機服務發行預覽](deploy/rust-runtime/README-zh-tw.md) |
 | 觀看直播或調閱事件 | [直播觀看](docs/zh/deployment.md#直播觀看) · [違規紀錄](examples/violation_records/README-zh-tw.md) · [Flutter 前端](frontend/README-zh-tw.md) |
-| 了解一張影格如何觸發警示 | [Python 影像處理流程圖](docs/zh/deployment.md#mainpy-影像處理工作流程) · [證據派送與重試](docs/zh/deployment.md#違規證據持久化與派送) |
+| 了解一張影格如何觸發警示 | [Python 影像處理流程圖](#mainpy-影像處理工作流程) · [證據派送與重試](docs/zh/deployment.md#違規證據持久化與派送) |
 
 <a name="1-準備-python"></a>
 
