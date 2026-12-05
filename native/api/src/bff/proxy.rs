@@ -223,6 +223,7 @@ fn allowed_path(service: &str, method: &Method, path: &[&str]) -> bool {
         "files" | "file_manage" => match path {
             ["files" | "document_categories" | "document_types"]
             | ["files", "workflow_counts"]
+            | ["images", _]
             | ["sign", "tasks" | "groups" | "sites" | "users"] => read,
             ["upload" | "create_from_template" | "create_photo_doc" | "create_audit_fix_doc"]
             | ["files", "bundle"] => post,
@@ -650,7 +651,7 @@ pub(super) async fn forward(
         && ((files(&service)
             && matches!(
                 path.as_slice(),
-                ["download", "temp", _] | ["drafts", _, "attachments", _]
+                ["download", "temp", _] | ["drafts", _, "attachments", _] | ["images", _]
             ))
             || (service == "chat" && matches!(path.as_slice(), ["v1", "artifacts", _])));
     if (file_download || model_file || method == Method::HEAD)
@@ -853,6 +854,18 @@ mod tests {
             browser.insert(name, HeaderValue::from_static("browser-supplied"));
         }
         assert!(proxied_headers(&browser).is_empty());
+    }
+
+    #[test]
+    fn document_image_previews_allow_only_reads_of_one_image() {
+        for service in ["files", "file_manage"] {
+            let image = ["images", "00000000-0000-4000-8000-000000000001"];
+            assert!(allowed_path(service, &Method::GET, &image));
+            assert!(allowed_path(service, &Method::HEAD, &image));
+            assert!(!allowed_path(service, &Method::DELETE, &image));
+            assert!(!allowed_path(service, &Method::GET, &["images"]));
+            assert!(!allowed_path(service, &Method::GET, &["images", "a", "b"]));
+        }
     }
 
     #[test]
