@@ -2,33 +2,11 @@
 
 <img width="100%" src="./assets/images/project_graphics/banner.gif" alt="工地危害辨識（Construction Hazard Detection）">
 
-<div align="center">
-   <a href="examples/YOLO_server_api/README-zh-tw.md">推論 API</a> |
-   <a href="examples/local_notification_server/README-zh-tw.md">FCM 通知服務</a> |
-   <a href="examples/violation_records/README-zh-tw.md">違規紀錄服務</a> |
-   <a href="examples/bff/README-zh-tw.md">網頁 BFF</a> |
-   <a href="https://github.com/yihong1120/visionnaire-flutter">Flutter App</a> |
-   <a href="examples/db_management/README-zh-tw.md">資料管理服務</a> |
-   <a href="examples/streaming_web/README-zh-tw.md">網頁串流服務</a> |
-   <a href="examples/mcp_server/README-zh-tw.md">MCP 伺服器</a> |
-   <a href="examples/YOLO_data_augmentation/README-zh-tw.md">資料增強</a> |
-   <a href="examples/YOLO_evaluation/README-zh-tw.md">模型評估</a> |
-   <a href="examples/YOLO_train/README-zh-tw.md">模型訓練</a>
-</div>
+**工地危害辨識**使用 YOLO 分析工地攝影機的即時影像。現場人員可觀看標註畫面、調閱事件影像，並在系統偵測到符合規則的危害時收到通知。
 
-<div align="center">
-   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.15-blue?logo=python" alt="Python 3.15"></a>
-   <a href="https://github.com/ultralytics/ultralytics"><img src="https://img.shields.io/badge/ultralytics-8.4.183-blue?logo=yolo" alt="Ultralytics 8.4.183"></a>
-   <a href="https://scikit-learn.org/stable/modules/generated/sklearn.cluster.HDBSCAN.html"><img src="https://img.shields.io/badge/HDBSCAN-sklearn-orange?logo=scikit-learn" alt="HDBSCAN sklearn"></a>
-   <a href="https://fastapi.tiangolo.com/"><img src="https://img.shields.io/badge/FastAPI-0.156.0-blue?logo=fastapi" alt="FastAPI 0.156.0"></a>
-   <a href="https://redis.io/"><img src="https://img.shields.io/badge/redis--py-8.1.0-red?logo=redis" alt="redis-py 8.1.0"></a>
-   <a href="https://www.docker.com/"><img src="https://img.shields.io/badge/Docker-Container-blue?logo=docker" alt="Docker"></a>
-   <a href="https://codecov.io/github/yihong1120/Construction-Hazard-Detection"><img src="https://codecov.io/github/yihong1120/Construction-Hazard-Detection/graph/badge.svg?token=E0M66BUS8D" alt="Codecov"></a>
-   <a href="https://universe.roboflow.com/object-detection-qn97p/construction-hazard-detection"><img src="https://app.roboflow.com/images/download-dataset-badge.svg" alt="從 Roboflow 下載資料集"></a>
-   <a href="https://huggingface.co/yihong1120/Construction-Hazard-Detection"><img src="https://img.shields.io/badge/HuggingFace-Model%20Repo-yellow?logo=huggingface" alt="Hugging Face 模型儲存庫"></a>
-</div>
+[快速開始](#快速開始) · [攝影機部署](#攝影機部署) · [影像處理流程](#mainpy-影像處理工作流程) · [資料集與模型](#資料集與模型) · [服務整合指南](#服務整合指南)
 
-這套系統從工地攝影機的即時影像辨識未戴安全帽、未穿反光背心、人員闖入管制區或過於靠近機具等危害。現場人員可以觀看標註畫面、查看事件影像，並接收通知。
+[![Python 檢查](https://github.com/yihong1120/Construction-Hazard-Detection/actions/workflows/python-app.yml/badge.svg?branch=main)](https://github.com/yihong1120/Construction-Hazard-Detection/actions/workflows/python-app.yml) [![Rust 攝影機程式檢查](https://github.com/yihong1120/Construction-Hazard-Detection/actions/workflows/rust-pipeline.yml/badge.svg?branch=main)](https://github.com/yihong1120/Construction-Hazard-Detection/actions/workflows/rust-pipeline.yml)
 
 ## 可偵測項目
 
@@ -36,15 +14,44 @@
 |:---:|:---:|:---:|
 | ![畫面以紅框標出未穿反光背心的人員](assets/images/demo/person_did_not_wear_safety_vest.png) | ![人員靠近高空作業車時，畫面顯示距離警示](assets/images/demo/person_near_machinery.jpg) | ![人員進入以交通錐標示的粉紅色管制區](assets/images/demo/persons_in_restricted_zones.jpg) |
 
-除了圖中的三種情境，系統也會偵測未戴安全帽、人員過於靠近車輛，以及機具或車輛過於靠近電線桿。畫面標籤與通知支援繁體中文、簡體中文、英文、法文、泰文、越南文、印尼文和日文。
+可依現場需求啟用規則，偵測未戴安全帽、未穿反光背心、人員闖入管制區、人員過於靠近機具或車輛，以及機具或車輛過於靠近電線桿等情況。影像標註與通知支援繁體中文、簡體中文、英文、法文、泰文、越南文、印尼文和日文。
+
+## 快速開始
+
+### 用 CPU 試跑危害規則
+
+這個範例將一筆已追蹤的偵測結果交給 Rust 程式，檢查是否觸發「未戴安全帽」警示。輸入來自本機檔案，可在沒有攝影機、模型權重、GPU 或資料庫的環境執行。
+
+請先在 Linux 安裝 Rust 1.93.1、C 編譯器、`pkg-config` 與 FFmpeg 開發函式庫，再從專案根目錄執行下列指令。[建置環境與套件清單](native/pipeline/README-zh-tw.md#從原始碼建置)
+
+```bash
+work_dir="$(mktemp -d)"
+printf '%s\n' '{"tracked":[[0,0,10,20,0.9,2,0,0]],"reset":true,"rules":{"detect_no_safety_vest_or_helmet":true}}' > "$work_dir/input.jsonl"
+cargo run --locked --manifest-path native/pipeline/Cargo.toml -- \
+  analyze --input "$work_dir/input.jsonl" --output "$work_dir/result.jsonl"
+cat "$work_dir/result.jsonl"
+```
+
+結果中的 `"warnings":{"warning_no_hardhat":{"count":1}}` 表示規則偵測到一次未戴安全帽的事件。若要從實際影像開始偵測，可用 TensorRT 處理[專案附的影片](tests/videos/test.mp4)，輸出帶有標註的 MP4 檔。[執行影片推論範例](native/pipeline/README-zh-tw.md#啟用-tensorrt-推論)
+
+## 攝影機部署
+
+<a name="1-準備-python"></a>
+
+| 執行方式 | 環境與操作入口 |
+| --- | --- |
+| Python 攝影機服務 | 在 Linux x86_64 準備 CPython 3.15 和 uv，以 `uv sync --locked` 安裝 API 基礎套件。接著依指南安裝推論套件、下載權重、設定 PostgreSQL、Redis 和 MediaMTX，再啟動 `main.py`。[部署指南](docs/zh/deployment.md#快速開始) · [原生套件安裝](docs/zh/deployment.md#1-準備-python) |
+| 獨立 Rust 攝影機程式 | 搭配 TensorRT、CUDA 和 OpenCV 建置 `construction-pipeline` 以執行 GPU 推論。設定本機影片或 RTSP 串流、推論引擎，以及保存事件證據的 PostgreSQL 資料庫。[攝影機程式指南](native/pipeline/README-zh-tw.md) · [Rust API 與攝影機服務預覽版](deploy/rust-runtime/README-zh-tw.md) |
+
+攝影機與服務可用的環境變數及其生效時機，請參閱[設定參考](src/settings/README-zh-tw.md)。
 
 ## main.py 影像處理工作流程
 
-![影像來源、直播觀看與通知流程](./assets/images/hazard-detection.png)
+多台攝影機共用 YOLO 推論程序。MediaMTX 提供直播，Redis 傳遞警示資料。事件符合紀錄條件時，系統將證據寫入 SQLite 待送佇列，上傳成功後才進入通知流程。[直播觀看](docs/zh/deployment.md#直播觀看) · [證據派送與重試](docs/zh/deployment.md#違規證據持久化與派送)
 
-`main.py` 讀取 PostgreSQL 或 JSON 設定，管理攝影機程序與共用 YOLO 工作者，
-並啟動 outbox 派送器。下圖由左至右呈現這些程序如何將影像串流轉換成
-物件辨識結果、安全警示、違規證據與推播通知。
+![從攝影機影像、危害辨識到直播與通知的系統流程](assets/images/hazard-detection.png)
+
+### 各程序之間的資料流向
 
 ```mermaid
 flowchart LR
@@ -89,61 +96,45 @@ flowchart LR
     class OUTBOX,STORE,NOTIFY storage
 ```
 
-## 快速開始
-
-| 我想做什麼 | 從哪裡開始 |
-| --- | --- |
-| 用 Python 串接現場攝影機 | [準備 Python、下載權重並啟動攝影機服務](docs/zh/deployment.md#快速開始) |
-| 用獨立的 Rust 程式處理攝影機影像 | [影像擷取與 TensorRT 推論](native/pipeline/README-zh-tw.md) · [Rust API 與攝影機服務發行預覽](deploy/rust-runtime/README-zh-tw.md) |
-| 觀看直播或調閱事件 | [直播觀看](docs/zh/deployment.md#直播觀看) · [違規紀錄](examples/violation_records/README-zh-tw.md) · [Flutter 前端](frontend/README-zh-tw.md) |
-| 了解一張影格如何觸發警示 | [Python 影像處理流程圖](#mainpy-影像處理工作流程) · [證據派送與重試](docs/zh/deployment.md#違規證據持久化與派送) |
-
-<a name="1-準備-python"></a>
-
-使用 Python 服務時，請在 Linux x86_64 環境準備 CPython 3.15，從專案根目錄執行 `uv sync --locked`。訓練模型或使用 ONNX Runtime、TensorRT 需要額外套件。[Python 環境與原生套件安裝說明](docs/zh/deployment.md#1-準備-python)
-
-## 用 CPU 試跑危害規則
-
-這個範例將一筆已追蹤的偵測結果交給 Rust 程式判讀，在本機即可執行，不需要攝影機、模型權重或 GPU。請先在 Linux 安裝 Rust 1.93.1 與[建置指南](native/pipeline/README-zh-tw.md#從原始碼建置)列出的 FFmpeg 開發套件，再從專案根目錄執行下列指令。
-
-```bash
-work_dir="$(mktemp -d)"
-printf '%s\n' '{"tracked":[[0,0,10,20,0.9,2,0,0]],"reset":true,"rules":{"detect_no_safety_vest_or_helmet":true}}' > "$work_dir/input.jsonl"
-cargo run --locked --manifest-path native/pipeline/Cargo.toml -- \
-  analyze --input "$work_dir/input.jsonl" --output "$work_dir/result.jsonl"
-cat "$work_dir/result.jsonl"
-```
-
-輸出中的 `warning_no_hardhat` 表示規則偵測到有人未戴安全帽。若要對實際影像執行模型推論，可接著用[專案附的影片試跑 TensorRT 範例](native/pipeline/README-zh-tw.md#啟用-tensorrt-推論)。
-
 ## 資料集與模型
 
-標註影像可從 [Roboflow](https://universe.roboflow.com/side-projects/construction-hazard-detection) 取得，訓練好的權重放在 [Hugging Face](https://huggingface.co/yihong1120/Construction-Hazard-Detection)。若要使用自己的工地影像訓練模型，可依序參閱[資料增強](examples/YOLO_data_augmentation/README-zh-tw.md)、[模型訓練](examples/YOLO_train/README-zh-tw.md)與[模型評估](examples/YOLO_evaluation/README-zh-tw.md)。攝影機工作者會依[已發布的模型目錄](examples/YOLO_server_api/MODEL_CATALOG.md)載入權重。
+| 工作 | 資源 |
+| --- | --- |
+| 準備訓練資料 | 從 [Roboflow 資料集](https://universe.roboflow.com/object-detection-qn97p/construction-hazard-detection)下載標註影像。模型使用的類別順序定義在[訓練設定檔](examples/YOLO_train/cv_dataset/data.yaml)。 |
+| 訓練與評估 | [影像資料增強](examples/YOLO_data_augmentation/README-zh-tw.md) · [訓練與匯出模型](examples/YOLO_train/README-zh-tw.md) · [評估偵測結果](examples/YOLO_evaluation/README-zh-tw.md) |
+| 使用現有權重 | 從 [Hugging Face](https://huggingface.co/yihong1120/Construction-Hazard-Detection) 下載專案權重。攝影機推論程序透過[模型目錄](examples/YOLO_server_api/MODEL_CATALOG.md)，將串流設定的模型識別碼對應到指定的權重檔與 SHA-256 校驗值。 |
 
-<details>
-<summary>模型類別編號與標籤</summary>
+## 服務整合指南
 
-```text
-0 Hardhat
-1 Mask
-2 NO-Hardhat
-3 NO-Mask
-4 NO-Safety Vest
-5 Person
-6 Safety Cone
-7 Safety Vest
-8 Machinery
-9 Utility Pole
-10 Vehicle
+| 工作 | 文件入口 |
+| --- | --- |
+| 串接網頁或行動應用程式 | [Flutter 應用程式原始碼](https://github.com/yihong1120/visionnaire-flutter) · [前端部署](frontend/README-zh-tw.md) · [網頁工作階段閘道（BFF）](examples/bff/README-zh-tw.md) |
+| 設定工地與觀看串流 | [工地與攝影機管理](examples/db_management/README-zh-tw.md) · [串流 API](examples/streaming_web/README-zh-tw.md) |
+| 調閱事件與傳送通知 | [違規紀錄與影像](examples/violation_records/README-zh-tw.md) · [Firebase Cloud Messaging 推播](examples/local_notification_server/README-zh-tw.md) |
+| 從其他工具呼叫偵測服務 | [YOLO 推論 API](examples/YOLO_server_api/README-zh-tw.md) · [模型上下文協定（MCP）伺服器](examples/mcp_server/README-zh-tw.md) |
+
+## 參與開發與問題回報
+
+- 修改程式前，可從[儲存庫目錄](docs/zh/deployment.md#目錄說明)或[原始碼模組](src/README-zh-tw.md)找到相關元件。送出變更前可查閱[開發檢查](docs/zh/deployment.md#開發檢查)與[貢獻指南](.github/CONTRIBUTING.md)。
+- 回報錯誤或提出功能需求，請使用 [GitHub Issues](https://github.com/yihong1120/Construction-Hazard-Detection/issues)。回報安全漏洞，請使用[資安政策中的聯絡管道](.github/SECURITY.md#reporting-a-vulnerability)。
+
+## 開發與合作夥伴
+
+- **軟體開發** — [YI HUNG WONG](https://github.com/yihong1120)
+- **產業合作** — 台灣的[長達營造工程有限公司](https://www.changdar.com.tw/)提供專案資源。
+
+## 引用方式（Citation）
+
+若在論文或技術報告中使用本軟體，請在引用時註明實際使用的版本標籤或 Git 提交雜湊值。[引用資料檔](./CITATION.cff)
+
+```bibtex
+@software{wong_construction_hazard_detection,
+  author = {WONG, YI HUNG},
+  title  = {{Construction Hazard Detection}},
+  url    = {https://github.com/yihong1120/Construction-Hazard-Detection},
+  note   = {Project resources provided by {CHANG-DAR Construction Engineering Co., Ltd.}}
+}
 ```
-
-</details>
-
-## 開發與維運
-
-- [原始碼模組](src/README-zh-tw.md)與[儲存庫目錄](docs/zh/deployment.md#目錄說明)
-- [開發檢查](docs/zh/deployment.md#開發檢查)與[貢獻指南](.github/CONTRIBUTING.md)
-- [部署與維運指南](docs/zh/deployment.md)與[設定參考](src/settings/README-zh-tw.md)
 
 ## 授權
 
