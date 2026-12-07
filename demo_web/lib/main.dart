@@ -476,7 +476,11 @@ class _TopBar extends StatelessWidget {
                         ],
                       ),
                     ),
-                    if (mobile) SizedBox(height: 40, child: _nav(even: true)),
+                    if (mobile)
+                      SizedBox(
+                        height: 40,
+                        child: _nav(even: true, icons: bounds.maxWidth >= 360),
+                      ),
                   ],
                 ),
               ),
@@ -487,7 +491,7 @@ class _TopBar extends StatelessWidget {
     );
   }
 
-  Widget _nav({bool even = false}) {
+  Widget _nav({bool even = false, bool icons = true}) {
     final items = [
       (
         en ? 'Overview' : '監控總覽',
@@ -523,8 +527,10 @@ class _TopBar extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, color: active ? ink : muted, size: 16),
-              const SizedBox(width: 6),
+              if (icons) ...[
+                Icon(icon, color: active ? ink : muted, size: 16),
+                const SizedBox(width: 6),
+              ],
               Text(
                 label,
                 style: type(

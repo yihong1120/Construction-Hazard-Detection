@@ -201,7 +201,7 @@ class _MonitorState extends State<Monitor> {
       radius: 5,
       background: selected ? amber : null,
       child: Container(
-        constraints: BoxConstraints(minHeight: narrow ? 35 : 37),
+        height: narrow ? 35 : 37,
         alignment: Alignment.center,
         padding: EdgeInsets.symmetric(horizontal: narrow ? 8 : 13),
         child: Row(
