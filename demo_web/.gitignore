@@ -1,6 +1,0 @@
-.dart_tool/
-.flutter-plugins-dependencies
-.packages
-build/
-.firebase/
-firebase-debug*.log
