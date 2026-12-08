@@ -110,7 +110,7 @@ dev = [
 # Minimum patched versions for transitive dependencies reported by Dependabot.
 constraint-dependencies = [
   "dnspython>=2.9.2",
-  "filelock>=4.2.1",
+  "filelock>=4.3.0",
   "fsspec>=2026.6.0",
   "msgpack>=1.2.3",
   "multidict>=6.9.1",
