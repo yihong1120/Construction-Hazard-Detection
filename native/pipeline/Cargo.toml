@@ -43,7 +43,9 @@ cosmic-text = "0.14"
 rusqlite = { version = "=0.32.1", features = ["bundled"] }
 reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "multipart"] }
 redis = { version = "=0.32.7", features = ["tokio-comp", "connection-manager"] }
-sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio-rustls", "postgres", "chrono", "json"] }
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio-rustls", "postgres"] }
+# Enable type support on the PostgreSQL driver so Cargo only locks the driver we use.
+sqlx-postgres = { version = "0.8", default-features = false, features = ["chrono", "json"] }
 libc = "=0.2.191"
 
 [dev-dependencies]
