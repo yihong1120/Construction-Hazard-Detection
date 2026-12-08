@@ -127,13 +127,12 @@ async fn list(
 ) -> Result<Json<Value>, ApiError> {
     let subject = principal(&state, &headers).await?;
     require_admin(scope.account(&state.db, &subject).await?)?;
-    let items: Vec<Value> = sqlx::query_scalar(
-        "SELECT jsonb_build_object(
-             'id', public_id, 'expires_at', expires_at,
-             'status', CASE WHEN revoked_at IS NOT NULL THEN 'revoked'
+    let rows: Vec<(Uuid, DateTime<Utc>, String)> = sqlx::query_as(
+        "SELECT public_id, expires_at,
+                       CASE WHEN revoked_at IS NOT NULL THEN 'revoked'
                             WHEN redeemed_at IS NOT NULL THEN 'redeemed'
                             WHEN expires_at <= CURRENT_TIMESTAMP THEN 'expired'
-                            ELSE 'active' END)
+                            ELSE 'active' END
          FROM public.deployment_enrollment_codes
          WHERE deployment_id = $1 ORDER BY created_at DESC, id DESC",
     )
@@ -141,6 +140,10 @@ async fn list(
     .fetch_all(&state.db)
     .await
     .map_err(storage)?;
+    let items: Vec<_> = rows
+        .into_iter()
+        .map(|(id, expires_at, status)| json!({ "id": id, "expires_at": expires_at, "status": status }))
+        .collect();
     Ok(Json(json!({"items": items})))
 }
 
