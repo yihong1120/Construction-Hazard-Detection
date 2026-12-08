@@ -270,10 +270,20 @@ fn allowed_path(service: &str, method: &Method, path: &[&str]) -> bool {
         },
         "chat" if path.first() == Some(&"v1") => match path {
             ["v1", "chats"] => *method == Method::GET || post,
-            ["v1", "chats" | "jobs" | "artifacts", id] => {
+            ["v1", "chats", id] => {
+                uuid::Uuid::parse_str(id).is_ok() && (*method == Method::GET || patch || delete)
+            }
+            ["v1", "chats", id, "messages", msg] => {
+                delete && uuid::Uuid::parse_str(id).is_ok() && uuid::Uuid::parse_str(msg).is_ok()
+            }
+            ["v1", "chats", id, "messages", msg, "resend"] => {
+                post && uuid::Uuid::parse_str(id).is_ok() && uuid::Uuid::parse_str(msg).is_ok()
+            }
+            ["v1", "jobs" | "artifacts", id] => {
                 uuid::Uuid::parse_str(id).is_ok() && *method == Method::GET
             }
-            ["v1", "chats", id, "messages" | "attachments"] | ["v1", "jobs", id, "cancel"] => {
+            ["v1", "chats", id, "messages" | "attachments"]
+            | ["v1", "jobs", id, "cancel" | "pause" | "resume"] => {
                 uuid::Uuid::parse_str(id).is_ok() && post
             }
             _ => false,
@@ -829,6 +839,12 @@ mod tests {
             (Method::POST, format!("chats/{id}/attachments")),
             (Method::GET, format!("jobs/{id}")),
             (Method::POST, format!("jobs/{id}/cancel")),
+            (Method::POST, format!("jobs/{id}/pause")),
+            (Method::POST, format!("jobs/{id}/resume")),
+            (Method::PATCH, format!("chats/{id}")),
+            (Method::DELETE, format!("chats/{id}")),
+            (Method::DELETE, format!("chats/{id}/messages/{id}")),
+            (Method::POST, format!("chats/{id}/messages/{id}/resend")),
             (Method::GET, format!("artifacts/{id}")),
         ] {
             let versioned = format!("v1/{suffix}");
