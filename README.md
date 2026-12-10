@@ -6,7 +6,7 @@
 
 [Quick start](#quick-start) · [Camera deployment](#camera-deployment) · [Processing workflow](#mainpy-processing-workflow) · [Dataset and models](#dataset-and-models) · [Integration guides](#integration-guides)
 
-[![Python checks](https://github.com/yihong1120/Construction-Hazard-Detection/actions/workflows/python-app.yml/badge.svg?branch=main)](https://github.com/yihong1120/Construction-Hazard-Detection/actions/workflows/python-app.yml) [![Rust pipeline checks](https://github.com/yihong1120/Construction-Hazard-Detection/actions/workflows/rust-pipeline.yml/badge.svg?branch=main)](https://github.com/yihong1120/Construction-Hazard-Detection/actions/workflows/rust-pipeline.yml)
+[![Python checks](https://github.com/yihong1120/Construction-Hazard-Detection/actions/workflows/python-app.yml/badge.svg?branch=main)](https://github.com/yihong1120/Construction-Hazard-Detection/actions/workflows/python-app.yml) [![Rust pipeline checks](https://github.com/yihong1120/Construction-Hazard-Detection/actions/workflows/rust-pipeline.yml/badge.svg?branch=main)](https://github.com/yihong1120/Construction-Hazard-Detection/actions/workflows/rust-pipeline.yml) [![Roboflow dataset](https://img.shields.io/badge/Roboflow-Dataset-6706CE)](https://universe.roboflow.com/object-detection-qn97p/construction-hazard-detection) [![Hugging Face models](https://img.shields.io/badge/Hugging%20Face-Models-FFD21E?logo=huggingface)](https://huggingface.co/yihong1120/Construction-Hazard-Detection)
 
 ## What It Detects
 
