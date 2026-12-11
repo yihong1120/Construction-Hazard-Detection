@@ -16,6 +16,12 @@
 
 Rules can flag missing hard hats and safety vests, workers entering restricted areas, workers near machinery or vehicles, and machinery or vehicles near utility poles. Overlays and notifications support Traditional and Simplified Chinese, English, French, Thai, Vietnamese, Indonesian and Japanese.
 
+## Paid single-camera review
+
+How often does a camera miss a worker without a hard hat or flag someone already wearing a vest? Yi-Hung can review a short recording from one fixed camera and provide a timestamped list of missed and false alerts, along with examples where the camera angle makes a decision difficult. To request a quote, describe the camera angle, approximate recording length and rule of interest.
+
+[Sample report (PDF)](docs/en/single-camera-review.pdf) · [Email Yi-Hung](mailto:qazsx748596@gmail.com?subject=Single-camera%20review%20enquiry)
+
 ## Quick Start
 
 ### Try a safety rule on the CPU
