@@ -2,8 +2,10 @@ cff-version: 1.2.0
 type: software
 title: Construction Hazard Detection
 authors:
-  - family-names: WONG
-    given-names: YI HUNG
+  - family-names: Wong
+    given-names: Yi Hung
+  - family-names: Chang
+    given-names: Po Kai
 message: >-
   Please cite the version of the software you used.
   CHANG-DAR Construction Engineering Co., Ltd. (長達營造工程有限公司)

@@ -6,7 +6,7 @@
 
 [Quick start](#quick-start) · [Camera deployment](#camera-deployment) · [Processing workflow](#mainpy-processing-workflow) · [Dataset and models](#dataset-and-models) · [Integration guides](#integration-guides)
 
-[![Python checks](https://github.com/yihong1120/Construction-Hazard-Detection/actions/workflows/python-app.yml/badge.svg?branch=main)](https://github.com/yihong1120/Construction-Hazard-Detection/actions/workflows/python-app.yml) [![Rust pipeline checks](https://github.com/yihong1120/Construction-Hazard-Detection/actions/workflows/rust-pipeline.yml/badge.svg?branch=main)](https://github.com/yihong1120/Construction-Hazard-Detection/actions/workflows/rust-pipeline.yml) [![Roboflow dataset](https://img.shields.io/badge/Roboflow-Dataset-6706CE)](https://universe.roboflow.com/object-detection-qn97p/construction-hazard-detection) [![Hugging Face models](https://img.shields.io/badge/Hugging%20Face-Models-FFD21E?logo=huggingface)](https://huggingface.co/yihong1120/Construction-Hazard-Detection)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25186297.svg)](https://doi.org/10.5281/zenodo.25186297) [![Python checks](https://github.com/yihong1120/Construction-Hazard-Detection/actions/workflows/python-app.yml/badge.svg?branch=main)](https://github.com/yihong1120/Construction-Hazard-Detection/actions/workflows/python-app.yml) [![Rust pipeline checks](https://github.com/yihong1120/Construction-Hazard-Detection/actions/workflows/rust-pipeline.yml/badge.svg?branch=main)](https://github.com/yihong1120/Construction-Hazard-Detection/actions/workflows/rust-pipeline.yml) [![Roboflow dataset](https://img.shields.io/badge/Roboflow-Dataset-6706CE)](https://universe.roboflow.com/object-detection-qn97p/construction-hazard-detection) [![Hugging Face models](https://img.shields.io/badge/Hugging%20Face-Models-FFD21E?logo=huggingface)](https://huggingface.co/yihong1120/Construction-Hazard-Detection)
 
 ## What It Detects
 
@@ -129,12 +129,16 @@ If you use this software in a paper or technical report, cite the release tag or
 
 ```bibtex
 @software{wong_construction_hazard_detection,
-  author = {WONG, YI HUNG},
+  author = {Wong, Yi Hung and Chang, Po Kai},
   title  = {{Construction Hazard Detection}},
   url    = {https://github.com/yihong1120/Construction-Hazard-Detection},
   note   = {Project resources provided by {CHANG-DAR Construction Engineering Co., Ltd.}}
 }
 ```
+
+Suggested APA citation for [v6.0.0](https://zenodo.org/records/25186297)
+
+> Wong, Y. H., & Chang, P. K. (2026). *Construction Hazard Detection* (Version v6.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25186297
 
 ## Licence
 

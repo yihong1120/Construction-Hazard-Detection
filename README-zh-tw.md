@@ -6,7 +6,7 @@
 
 [快速開始](#快速開始) · [攝影機部署](#攝影機部署) · [影像處理流程](#mainpy-影像處理工作流程) · [資料集與模型](#資料集與模型) · [服務整合指南](#服務整合指南)
 
-[![Python 檢查](https://github.com/yihong1120/Construction-Hazard-Detection/actions/workflows/python-app.yml/badge.svg?branch=main)](https://github.com/yihong1120/Construction-Hazard-Detection/actions/workflows/python-app.yml) [![Rust 攝影機程式檢查](https://github.com/yihong1120/Construction-Hazard-Detection/actions/workflows/rust-pipeline.yml/badge.svg?branch=main)](https://github.com/yihong1120/Construction-Hazard-Detection/actions/workflows/rust-pipeline.yml) [![Roboflow 資料集](https://img.shields.io/badge/Roboflow-Dataset-6706CE)](https://universe.roboflow.com/object-detection-qn97p/construction-hazard-detection) [![Hugging Face 模型](https://img.shields.io/badge/Hugging%20Face-Models-FFD21E?logo=huggingface)](https://huggingface.co/yihong1120/Construction-Hazard-Detection)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25186297.svg)](https://doi.org/10.5281/zenodo.25186297) [![Python 檢查](https://github.com/yihong1120/Construction-Hazard-Detection/actions/workflows/python-app.yml/badge.svg?branch=main)](https://github.com/yihong1120/Construction-Hazard-Detection/actions/workflows/python-app.yml) [![Rust 攝影機程式檢查](https://github.com/yihong1120/Construction-Hazard-Detection/actions/workflows/rust-pipeline.yml/badge.svg?branch=main)](https://github.com/yihong1120/Construction-Hazard-Detection/actions/workflows/rust-pipeline.yml) [![Roboflow 資料集](https://img.shields.io/badge/Roboflow-Dataset-6706CE)](https://universe.roboflow.com/object-detection-qn97p/construction-hazard-detection) [![Hugging Face 模型](https://img.shields.io/badge/Hugging%20Face-Models-FFD21E?logo=huggingface)](https://huggingface.co/yihong1120/Construction-Hazard-Detection)
 
 ## 可偵測項目
 
@@ -129,12 +129,16 @@ flowchart LR
 
 ```bibtex
 @software{wong_construction_hazard_detection,
-  author = {WONG, YI HUNG},
+  author = {Wong, Yi Hung and Chang, Po Kai},
   title  = {{Construction Hazard Detection}},
   url    = {https://github.com/yihong1120/Construction-Hazard-Detection},
   note   = {Project resources provided by {CHANG-DAR Construction Engineering Co., Ltd.}}
 }
 ```
+
+[v6.0.0](https://zenodo.org/records/25186297) 的建議引用格式（APA）
+
+> Wong, Y. H., & Chang, P. K. (2026). *Construction Hazard Detection* (Version v6.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25186297
 
 ## 授權
 
