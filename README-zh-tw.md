@@ -120,7 +120,7 @@ flowchart LR
 
 ## 開發與合作夥伴
 
-- **軟體開發** — [YI HUNG WONG](https://github.com/yihong1120)
+- **作者** — [翁逸宏](https://github.com/yihong1120)、張博凱、張家榮、鄭中南
 - **產業合作** — 台灣的[長達營造工程有限公司](https://www.changdar.com.tw/)提供專案資源。
 
 ## 引用方式（Citation）
@@ -129,7 +129,7 @@ flowchart LR
 
 ```bibtex
 @software{wong_construction_hazard_detection,
-  author = {Wong, Yi Hung and Chang, Po Kai},
+  author = {Wong, Yi Hung and Chang, Po Kai and Chang, Chia Jung and Cheng, Chung Nan},
   title  = {{Construction Hazard Detection}},
   url    = {https://github.com/yihong1120/Construction-Hazard-Detection},
   note   = {Project resources provided by {CHANG-DAR Construction Engineering Co., Ltd.}}
@@ -138,7 +138,7 @@ flowchart LR
 
 [v6.0.0](https://zenodo.org/records/25186297) 的建議引用格式（APA）
 
-> Wong, Y. H., & Chang, P. K. (2026). *Construction Hazard Detection* (Version v6.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25186297
+> Wong, Y. H., Chang, P. K., Chang, C. J., & Cheng, C. N. (2026). *Construction Hazard Detection* (Version v6.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25186297
 
 ## 授權
 

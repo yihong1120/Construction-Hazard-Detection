@@ -5,7 +5,10 @@ description = "AI-powered construction hazard detection with YOLO and real-time 
 readme = "README.md"
 requires-python = ">=3.15,<3.16"
 authors = [
-  { name = "Construction Hazard Detection Contributors" }
+  { name = "Yi Hung Wong" },
+  { name = "Po Kai Chang" },
+  { name = "Chia Jung Chang" },
+  { name = "Chung Nan Cheng" }
 ]
 license = { file = "LICENSE" }
 dependencies = [

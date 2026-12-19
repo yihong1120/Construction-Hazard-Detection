@@ -120,7 +120,7 @@ flowchart LR
 
 ## Project credits
 
-- **Software development** — [YI HUNG WONG](https://github.com/yihong1120)
+- **Authors** — [Yi Hung Wong](https://github.com/yihong1120), Po Kai Chang, Chia Jung Chang, and Chung Nan Cheng
 - **Industry partner** — [CHANG-DAR Construction Engineering Co., Ltd.](https://www.changdar.com.tw/) (Taiwan) provides resources for the project.
 
 ## Citation
@@ -129,7 +129,7 @@ If you use this software in a paper or technical report, cite the release tag or
 
 ```bibtex
 @software{wong_construction_hazard_detection,
-  author = {Wong, Yi Hung and Chang, Po Kai},
+  author = {Wong, Yi Hung and Chang, Po Kai and Chang, Chia Jung and Cheng, Chung Nan},
   title  = {{Construction Hazard Detection}},
   url    = {https://github.com/yihong1120/Construction-Hazard-Detection},
   note   = {Project resources provided by {CHANG-DAR Construction Engineering Co., Ltd.}}
@@ -138,7 +138,7 @@ If you use this software in a paper or technical report, cite the release tag or
 
 Suggested APA citation for [v6.0.0](https://zenodo.org/records/25186297)
 
-> Wong, Y. H., & Chang, P. K. (2026). *Construction Hazard Detection* (Version v6.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25186297
+> Wong, Y. H., Chang, P. K., Chang, C. J., & Cheng, C. N. (2026). *Construction Hazard Detection* (Version v6.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25186297
 
 ## Licence
 
